@@ -12,7 +12,7 @@ const n3 = new Nodo(registro3)
 
 n1.siguiente = n2
 n2.siguiente = n3
-n1.siguiente = null
+//n1.siguiente = null --- Error intencional 
 const cabeza = n1
 
 

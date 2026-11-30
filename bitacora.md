@@ -106,3 +106,238 @@ Porque se el reasigno a sigueite el valor a null
      los nodos existen pero no pueden ser usados al romper la cadena con null, la relación con el problema de la directora es algo parecido ya que asignarle a n1.siguiente el valor de null es como si estuviera sacando el archivo n1 desconectando la demas información.
 
 ---
+
+## Día 1 · MiniReto 2
+
+En este minireto para la seccion de lista.js me guie de un compañero, me costo mucho entender el proceso mas que todo por el uso de asset pero logre entender su funcionamiento y utilidad.
+
+### 1. Que sucede si empezamos con Agregar al FINAL
+
+### A. Lista vacia (`tamanio === 0`)
+
+**Estado Inicial:**
+
+```
+cabeza ──► null
+cola   ──► null
+
+```
+
+**Proceso:**
+
+1. Se crea `nuevoNodo` (con `siguiente = null`).
+
+2. Como la lista está vacía, tanto el inicio como el fin son el mismo nodo.
+
+**Referencias que cambian:**
+
+* `this.cabeza = nuevoNodo`
+
+* `this.cola = nuevoNodo`
+
+* `this.tamanio++` (pasa a `1`)
+
+**Estado Final:**
+
+```
+cabeza ──┐
+         ▼
+      [ N1 ] ──► null
+         ▲
+cola   ──┘
+
+```
+
+
+### B. Lista con un nodo (`tamanio === 1`)
+
+
+**Estado Inicial:**
+
+```
+cabeza ──┐
+         ▼
+      [ N1 ] ──► null
+         ▲
+cola   ──┘
+
+```
+
+**Proceso:**
+
+1. Se crea `nuevoNodo` (`N2`).
+
+2. El nodo que actualmente es la `cola` (`N1`) debe apuntar hacia `N2`.
+
+3. La referencia `cola` se actualiza para apuntar al nuevo último elemento (`N2`).
+
+**Referencias que cambian:**
+
+* `this.cola.siguiente = nuevoNodo` *(es decir, `N1.siguiente = N2`)*
+
+* `this.cola = nuevoNodo`
+
+* `this.tamanio++` (pasa a `2`)
+  *(Nota: `this.cabeza` **no** cambia).*
+
+**Estado Final:**
+
+```
+cabeza ──► [ N1 ] ──► [ N2 ] ──► null
+                        ▲
+cola   ─────────────────┘
+
+```
+
+
+### C. Lista con varios nodos (`tamanio > 1`)
+
+
+**Estado Inicial:**
+
+```
+cabeza ──► [ N1 ] ──► [ N2 ] ──► null
+                        ▲
+cola   ─────────────────┘
+
+```
+
+**Proceso:**
+
+1. Se crea `nuevoNodo` (`N3`).
+
+2. Gracias al puntero `cola`, no es necesario recorrer la lista; enlazamos directamente desde `N2`.
+
+3. Movemos `cola` al nuevo nodo `N3`.
+
+**Referencias que cambian:**
+
+* `this.cola.siguiente = nuevoNodo` *(es decir, `N2.siguiente = N3`)*
+
+* `this.cola = nuevoNodo`
+
+* `this.tamanio++` (pasa a `3`)
+  *(Nota: `this.cabeza` y `N1.siguiente` **no** cambian).*
+
+**Estado Final:**
+
+```
+cabeza ──► [ N1 ] ──► [ N2 ] ──► [ N3 ] ──► null
+                                   ▲
+cola   ────────────────────────────┘
+
+```
+
+
+## 2. Que sucede si empezamos con Agregar al INICIO
+
+### A. Lista vacía (`tamanio === 0`)
+
+**Estado Inicial:**
+
+```
+cabeza ──► null
+cola   ──► null
+
+```
+
+**Proceso:**
+
+1. Se crea `nuevoNodo` (`N1`).
+
+2. Al estar vacía, el comportamiento es idéntico a agregar al final.
+
+**Referencias que cambian:**
+
+* `this.cabeza = nuevoNodo`
+
+* `this.cola = nuevoNodo`
+
+* `this.tamanio++` (pasa a `1`)
+
+**Estado Final:**
+
+```
+cabeza ──┐
+         ▼
+      [ N1 ] ──► null
+         ▲
+cola   ──┘
+
+```
+
+### B. Lista con un nodo (`tamanio === 1`)
+
+**Estado Inicial:**
+
+```
+cabeza ──┐
+         ▼
+      [ N1 ] ──► null
+         ▲
+cola   ──┘
+
+```
+
+**Proceso:**
+
+1. Se crea `nuevoNodo` (`N0`).
+
+2. El nuevo nodo debe apuntar a la antigua `cabeza` (`N1`) para no perder la referencia de la lista.
+
+3. La `cabeza` se mueve hacia `N0`.
+
+**Referencias que cambian:**
+
+* `nuevoNodo.siguiente = this.cabeza` *(es decir, `N0.siguiente = N1`)*
+
+* `this.cabeza = nuevoNodo`
+
+* `this.tamanio++` (pasa a `2`)
+  *(Nota: `this.cola` **no** cambia, sigue apuntando a `N1`).*
+
+**Estado Final:**
+
+```
+cabeza ──► [ N0 ] ──► [ N1 ] ──► null
+                        ▲
+cola   ─────────────────┘
+
+```
+
+### C. Lista con varios nodos (`tamanio > 1`)
+
+**Estado Inicial:**
+
+```
+cabeza ──► [ N1 ] ──► [ N2 ] ──► null
+                        ▲
+cola   ─────────────────┘
+
+```
+
+**Proceso:**
+
+1. Se crea `nuevoNodo` (`N0`).
+
+2. `N0.siguiente` apunta a `N1` (donde apunta `cabeza` actualmente).
+
+3. `cabeza` se actualiza para apuntar a `N0`.
+
+**Referencias que cambian:**
+
+* `nuevoNodo.siguiente = this.cabeza` *(es decir, `N0.siguiente = N1`)*
+
+* `this.cabeza = nuevoNodo`
+
+* `this.tamanio++` (pasa a `3`)
+  *(Nota: `this.cola` y los enlaces internos posteriores **no** cambian).*
+
+**Estado Final:**
+
+```
+cabeza ──► [ N0 ] ──► [ N1 ] ──► [ N2 ] ──► null
+                                   ▲
+cola   ────────────────────────────┘
+
+```
