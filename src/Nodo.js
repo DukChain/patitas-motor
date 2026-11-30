@@ -1,12 +1,12 @@
 
 
 
-class Mascota {
-    constructor(Nombre) {
-        this.Nombre = Nombre
+class Nodo {
+    constructor(dato) {
+        this.dato = dato
         this.siguiente = null
         
     }
 }
 
-module.exports = {Mascota}
+module.exports = Nodo
