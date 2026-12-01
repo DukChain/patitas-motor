@@ -53,3 +53,51 @@ l2.agregarAlInicio("Z");
 verificarEstado(l2, ["Z", "Y", "X"], "Agregar al inicio en lista con varios nodos");
 
 console.log("Pruebas de MINI RETO 2 pasaron");
+
+
+console.log("=== Pruebas MiniReto 3: buscar, insertarDespuesDe y eliminar ===");
+const l3 = new ListaEnlazada();
+
+// Caso borde: eliminar en lista vacía
+assert.strictEqual(l3.eliminar((x) => x === "A"), null);
+verificarEstado(l3, [], "Eliminar en lista vacía");
+
+// Caso borde: eliminar el único nodo
+l3.agregarAlFinal("Solo");
+assert.strictEqual(l3.eliminar((x) => x === "Solo"), "Solo");
+verificarEstado(l3, [], "Eliminar el único nodo");
+
+// Preparar lista ["10", "20", "30"]
+l3.agregarAlFinal("10");
+l3.agregarAlFinal("20");
+l3.agregarAlFinal("30");
+
+// Insertar después de la cola ("30")
+assert.strictEqual(l3.insertarDespuesDe((x) => x === "30", "40"), true);
+verificarEstado(l3, ["10", "20", "30", "40"], "Insertar después de la cola");
+
+// Insertar en medio (después de "20")
+assert.strictEqual(l3.insertarDespuesDe((x) => x === "20", "25"), true);
+verificarEstado(l3, ["10", "20", "25", "30", "40"], "Insertar en medio");
+
+// Eliminar la cabeza ("10")
+assert.strictEqual(l3.eliminar((x) => x === "10"), "10");
+verificarEstado(l3, ["20", "25", "30", "40"], "Eliminar la cabeza");
+
+// Eliminar intermedio ("25")
+assert.strictEqual(l3.eliminar((x) => x === "25"), "25");
+verificarEstado(l3, ["20", "30", "40"], "Eliminar nodo intermedio");
+
+// Eliminar la cola ("40")
+assert.strictEqual(l3.eliminar((x) => x === "40"), "40");
+verificarEstado(l3, ["20", "30"], "Eliminar la cola");
+
+// Eliminar algo que no existe
+assert.strictEqual(l3.eliminar((x) => x === "999"), null);
+verificarEstado(l3, ["20", "30"], "Eliminar elemento inexistente");
+
+// Buscar
+assert.strictEqual(l3.buscar((x) => x === "30"), "30");
+assert.strictEqual(l3.buscar((x) => x === "999"), null);
+
+console.log("Pruebas de MINI RETO 3 pasaron");
