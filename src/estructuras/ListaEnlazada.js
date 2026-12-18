@@ -127,8 +127,50 @@ class ListaEnlazada {
     return null;
   }
 
+    // --- MiniReto 11: Métodos recursivos ---
+
+    _tamanioNodo(nodo) {
+        if (nodo === null) return 0
+        return 1 + this._tamanioNodo(nodo.siguiente)
+    }
+
+    tamanioRecursivo() {
+        return this._tamanioNodo(this.cabeza)
+    }
+
+    _costoTotalNodo(nodo) {
+        if (nodo === null) return 0
+        const costoActual = typeof nodo.dato?.costo === "number" ? nodo.dato.costo : 0
+        return costoActual + this._costoTotalNodo(nodo.siguiente)
+    }
+
+    costoTotalRecursivo() {
+        return this._costoTotalNodo(this.cabeza)
+    }
+
+    _buscarNodo(nodo, condicion) {
+        if (nodo === null) return null
+        if (condicion(nodo.dato)) return nodo.dato
+        return this._buscarNodo(nodo.siguiente, condicion)
+    }
+
+    buscarRecursivo(condicion) {
+        return this._buscarNodo(this.cabeza, condicion)
+    }
+
+    _imprimirAlRevesNodo(nodo, formatter) {
+        if (nodo === null) return
+        this._imprimirAlRevesNodo(nodo.siguiente, formatter)
+        if (typeof formatter === "function") {
+            formatter(nodo.dato)
+        } else {
+            console.log(nodo.dato)
+        }
+    }
+
+    imprimirAlReves(formatter) {
+        this._imprimirAlRevesNodo(this.cabeza, formatter)
+    }
 }
-
-
 
 module.exports = ListaEnlazada
